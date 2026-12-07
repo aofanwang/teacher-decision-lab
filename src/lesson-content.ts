@@ -1,84 +1,147 @@
-import type { Classification, Strategy } from './lesson-state';
+export const lesson = {
+  number: '01',
+  title: 'Navigating Classroom Conflict',
+  description: 'Practice deciding what needs attention first when two preschoolers want the same toy.',
+};
 
-export const facts: readonly { text: string; correct: Classification; feedback: string }[] = [
-  { text: 'Both children are holding the same toy.', correct: 'Fact', feedback: 'You can directly observe both children holding the truck.' },
-  { text: 'Emma took the toy from Oliver.', correct: 'Assumption', feedback: 'You did not witness the beginning of the conflict.' },
-  { text: 'Both children claim they had it first.', correct: 'Fact', feedback: 'You heard both children make this claim. However, hearing a claim does not establish that the claim is true.' },
-  { text: 'Oliver is being selfish.', correct: 'Assumption', feedback: 'This assigns a motive or personal characteristic rather than describing observable behavior.' },
-  { text: 'Neither child is letting go of the truck at this moment.', correct: 'Fact', feedback: 'This describes observable behavior in the current situation.' },
+export const categories = [
+  { id: 'observation', label: 'Observation' },
+  { id: 'reported', label: 'Reported statement' },
+  { id: 'assumption', label: 'Assumption' },
 ];
 
-export type Branch = {
-  name: string; response: string; scene: string; alt: string;
-  opening: string; dialogue: readonly [string, string][]; closing: string;
-  supports: string; consider: string; takeaway: string;
+export const statements = [
+  { id: 'holding', label: 'Both children are holding the truck.', category: 'observation', feedback: 'You can see both children gripping the truck.' },
+  { id: 'took', label: 'Emma took the truck from Oliver.', category: 'assumption', feedback: 'You missed the beginning. Oliver makes this claim, but you did not see it happen.' },
+  { id: 'crying', label: 'Emma is crying and pulling harder.', category: 'observation', feedback: 'The crying and stronger pulling are visible and audible cues.' },
+  { id: 'selfish', label: 'Oliver is selfish.', category: 'assumption', feedback: 'Holding on is observable. “Selfish” assigns a motive or trait.' },
+  { id: 'said', label: 'Both say they had the truck first.', category: 'reported', feedback: 'You heard both claims. That tells you what was said. Earlier use is still unknown.' },
+];
+
+export const priorities = [
+  { id: 'A', label: 'Determine who first had the truck.', feedback: 'Finding out who used it first can help later. Right now both children are pulling forcefully, and asking who started could leave the physical risk in place.' },
+  { id: 'B', label: 'Reduce injury risk and support regulation.', feedback: 'This is the strongest immediate priority here. The pulling is getting stronger and both children are distressed. A calm pause can reduce the risk and make later listening possible.' },
+  { id: 'C', label: 'Agree on a sharing arrangement.', feedback: 'Sharing can matter once both children can participate. During the tugging, a plan may leave the risk in place and ask Emma to negotiate before she is ready.' },
+];
+
+export const reasons = [
+  { id: 'B', label: 'Reduce injury risk and help both children settle.' },
+  { id: 'A', label: 'Hear both children’s perspectives before drawing conclusions.' },
+  { id: 'C', label: 'Give the children a role in working out a solution.' },
+];
+
+export const branches = [
+  {
+    id: 'A', label: 'Listen before solving',
+    script: 'I can see you both want the truck. Can you tell me what happened?',
+    outcome: 'Oliver says, “She grabbed it!” Emma says, “No! Mine!” They speak over each other and keep pulling. The truck slips to the floor. Neither child is injured, but both are startled.',
+    supports: 'Invites both perspectives without premature blame.',
+    limitation: 'During active pulling, asking for explanations may be poorly timed. Both children are talking over each other and neither can fully listen.',
+    uncertainty: 'You still do not know how the disagreement began or whose account is accurate.',
+    next: 'Help stop the pulling safely, support regulation, then listen to each child.',
+    takeaway: 'Listening matters. Timing matters too.',
+    considerations: [
+      { id: 'risk', label: 'The pulling continued while both children tried to speak.', feedback: 'That timing matters. A safe pause can make a later conversation possible.' },
+      { id: 'claim', label: 'Oliver’s claim establishes what Emma did.', feedback: 'Oliver’s words tell you his account. You still did not witness the beginning.' },
+    ],
+  },
+  {
+    id: 'B', label: 'Pause the conflict',
+    script: 'I’m going to help you both stop pulling so nobody gets hurt. Then we can figure this out.',
+    outcome: 'The teacher calmly makes space for both children to release the truck and sets it nearby. Oliver steps back. Emma cries, “But I was using it!” Oliver says, “I want it!”',
+    supports: 'Reduces the immediate physical risk.',
+    limitation: 'The pulling stops, but Emma is still crying and Oliver still wants the truck. The pause has not resolved their feelings or expectations.',
+    uncertainty: 'You still do not know how each child came to believe it was their turn.',
+    next: 'When both are ready, listen to their perspectives and clarify what happened without assigning blame.',
+    takeaway: 'A safe pause gives you room to work toward a resolution.',
+    considerations: [
+      { id: 'expectations', label: 'Both children still have needs or expectations to hear.', feedback: 'Emma is still upset and Oliver still wants the truck. Listen when both are ready.' },
+      { id: 'settled', label: 'Releasing the truck settled whose turn it is.', feedback: 'The release addresses the immediate risk. Whose turn comes next is still unresolved.' },
+    ],
+  },
+  {
+    id: 'C', label: 'Facilitate a solution',
+    script: 'You both want to use the truck. What could we do so everyone gets a turn?',
+    outcome: 'Oliver offers to use a timer. Emma says, “No! I want it now!” She keeps gripping the truck and crying.',
+    supports: 'Encourages autonomy and negotiation by inviting children to propose a way forward.',
+    limitation: 'Oliver can propose a timer while Emma is still distressed. Her grip and crying show the physical risk and need for support remain.',
+    uncertainty: 'You do not yet know why Emma feels the turn is urgent or whether both children can participate in a plan.',
+    next: 'Address safety and regulation, then revisit a collaborative solution when both can participate.',
+    takeaway: 'Autonomy requires readiness and support.',
+    considerations: [
+      { id: 'readiness', label: 'Oliver and Emma show different readiness to negotiate.', feedback: 'Oliver offers an idea. Emma is still crying and holding on. Check safety and readiness first.' },
+      { id: 'timer', label: 'Oliver’s timer suggestion shows both children are ready.', feedback: 'It tells you Oliver can suggest a plan. Emma’s continued distress is an important cue about her readiness.' },
+    ],
+  },
+];
+
+export const colleague = 'Emma was building with that truck earlier. She left to wash her hands. While she was away, Oliver saw it on the shelf and started using it.';
+
+export const interpretations = [
+  { id: 'A', label: 'Emma was clearly right.', feedback: 'Earlier use helps explain Emma’s expectation. You still do not know what the classroom expects children to do when leaving unfinished play.' },
+  { id: 'B', label: 'Oliver was clearly right.', feedback: 'Finding the truck on the shelf helps explain Oliver’s expectation. You still do not know whether either child understood how unfinished play is saved.' },
+  { id: 'C', label: 'Both children had understandable expectations.', feedback: 'This interpretation accounts for both details. Emma may have expected to return, and Oliver may have seen an available truck. Classroom expectations about saving unfinished play are still unknown.' },
+];
+
+export const evidence = [
+  { id: 'emma', label: 'Emma was using it before she left to wash her hands.' },
+  { id: 'oliver', label: 'Oliver found it on the shelf while Emma was away.' },
+  { id: 'both', label: 'Both details together explain the different expectations.' },
+];
+
+export const updates = [
+  { id: 'emma', label: 'Acknowledge Emma’s expectation of returning, then ask how unfinished play is saved.' },
+  { id: 'oliver', label: 'Acknowledge that the shelf suggested availability to Oliver, then check what each child understood.' },
+  { id: 'both', label: 'Name both expectations and check the classroom’s practice before deciding whose turn is next.' },
+];
+
+export const adaptations = [
+  {
+    id: "A",
+    label: "Assign Ownership",
+    script: "Emma had the truck first, so Oliver, you need to give it back.",
+    feedback: "This response makes an immediate ownership decision based on Emma’s earlier use. The colleague’s account explains the sequence. The classroom’s expectations for saving unfinished play are still unknown. Before directing Oliver to return the truck, consider what each child needs and how to handle that expectation fairly.",
+  },
+  {
+    id: "B",
+    label: "Acknowledge Both Perspectives",
+    script: "Emma, you were using the truck before washing your hands. Oliver, you saw it on the shelf and started playing. Let's talk about what we can do next.",
+    feedback: "This response describes what happened without assigning blame or assuming either child's intentions. It acknowledges both perspectives and opens a conversation about what to do next. The teacher still needs to consider the children's readiness, classroom expectations, and a workable solution.",
+    context: "The pulling has stopped and both children are starting to listen. That gives the teacher a chance to name what happened and invite both children to help decide what comes next.",
+  },
+  {
+    id: "C",
+    label: "Suggest Turn-Taking",
+    script: "You both want the truck. Let's use a timer so you can take turns.",
+    feedback: "This response offers a ready-made sharing strategy. A timer can make turns predictable if both children are ready, but introducing one now may skip their different expectations about the truck. Check whether a timer fits what the children need and the classroom’s turn-taking routine.",
+  },
+];
+
+export const transfer = {
+  scenario: 'At cleanup time, Maya (3) is building a block tower. Another child begins dismantling it. Maya pushes the child’s hand away and shouts, “Stop! That’s mine!”',
+  questions: [
+    { id: 'fact', label: 'What did you observe?', options: [
+      { id: 'A', label: 'Maya wanted to keep every block.' },
+      { id: 'B', label: 'Maya pushed the child’s hand away and shouted.' },
+      { id: 'C', label: 'The other child meant to upset Maya.' },
+    ] },
+    { id: 'priority', label: 'What matters first?', options: [
+      { id: 'A', label: 'Ask who owns the blocks.' },
+      { id: 'B', label: 'Pause the contact safely and acknowledge Maya’s distress.' },
+      { id: 'C', label: 'Ask both children to finish cleanup immediately.' },
+    ] },
+    { id: 'unknown', label: 'What unknown could change your next step?', options: [
+      { id: 'saved', label: 'Whether unfinished structures can be saved.' },
+      { id: 'expectations', label: 'What each child understood about the cleanup routine.' },
+      { id: 'help', label: 'Whether Maya had asked for help with cleanup.' },
+    ] },
+  ],
 };
 
-export const strategies: readonly Strategy[] = ['A', 'B', 'C'];
-export const branches: Record<Strategy, Branch> = {
-  A: {
-    name: 'Listen before solving',
-    response: 'I see you both want the truck. Can you tell me what happened?',
-    scene: 'scene-listen.jpg', alt: 'The teacher listens at eye level as Oliver and Emma both try to explain.',
-    opening: 'Oliver begins explaining what happened, but Emma interrupts him. Both children try to make themselves heard.',
-    dialogue: [['Oliver', 'I was building a road!'], ['Emma', 'But I had it before you!']],
-    closing: 'Both children become frustrated as they struggle to listen to each other.',
-    supports: 'Listening gives both children an opportunity to express their perspectives without the teacher immediately assigning blame. It can help children feel heard and support communication and perspective-taking.',
-    consider: 'When children are emotionally overwhelmed, they may struggle to listen or take turns speaking. They may need support regulating their emotions before they can engage in a productive conversation.',
-    takeaway: 'Listening is valuable, but emotional readiness matters.',
-  },
-  B: {
-    name: 'Pause the conflict',
-    response: "I'm going to help you stop pulling the truck. Let's take a moment to calm down.",
-    scene: 'scene-pause.jpg', alt: 'The truck rests on the table, Emma is tearful, and Oliver looks toward the teacher.',
-    opening: 'You calmly help both children release the truck and place it on the table. The physical struggle stops, but Emma begins crying.',
-    dialogue: [['Emma', 'But I still want it!']],
-    closing: 'Oliver looks at you and waits for a decision.',
-    supports: 'Pausing the conflict can reduce immediate tension and create space for emotional regulation. It allows the teacher to establish a safer and calmer environment.',
-    consider: 'Stopping a conflict is not the same as resolving it. Children still need opportunities to express their needs and participate in finding a solution.',
-    takeaway: 'Safety and regulation create the conditions for problem-solving.',
-  },
-  C: {
-    name: 'Facilitate a solution',
-    response: 'You both want to use the truck. What could we do so both of you get a turn?',
-    scene: 'scene-negotiate.jpg', alt: 'Oliver proposes taking turns while Emma remains reluctant and the teacher listens.',
-    opening: 'Oliver suggests using a timer to take turns.',
-    dialogue: [['Oliver', 'I can play for five minutes!'], ['Emma', 'No! I want it now!']],
-    closing: 'One child appears ready to negotiate, but the other is not yet ready to participate.',
-    supports: 'Inviting children to propose solutions encourages autonomy, negotiation, and collaborative problem-solving.',
-    consider: "Successful negotiation depends on children's readiness to participate. When a child is highly upset, emotional support may be needed before collaborative problem-solving becomes possible.",
-    takeaway: 'Supporting independence requires recognizing when children are ready to solve a problem.',
-  },
-};
-
-export const adaptations: Record<Strategy, { name: string; response: string; feedback: string }> = {
-  A: {
-    name: 'Acknowledge both perspectives',
-    response: 'Emma, you were using the truck before you went to wash your hands. Oliver, you saw the truck when no one was using it. I can understand why both of you thought it was your turn.',
-    feedback: "This response recognizes both children's perspectives without immediately assigning blame. It can help children understand how the disagreement happened. However, acknowledging perspectives does not resolve the question of how the truck will be shared.",
-  },
-  B: {
-    name: 'Support emotional regulation first',
-    response: "I can see that you're both upset. Let's make sure everyone is safe and help our bodies calm down. Then we can talk about what happened.",
-    feedback: "This response recognizes that children may need emotional support before they are ready to communicate or negotiate. Once they are more regulated, the teacher can help them understand each other's perspectives and identify a fair solution.",
-  },
-  C: {
-    name: 'Guide a collaborative solution',
-    response: 'Now we understand what happened. Emma wanted to finish her play, and Oliver started playing while she was away. What could we do to make a plan that works for both of you?',
-    feedback: 'This response invites children to participate in solving the problem. It supports autonomy and social problem-solving when both children are ready to engage. A teacher may still need to provide structure or emotional support.',
-  },
-};
-export const colleague = 'Emma was playing with the truck earlier. She left to wash her hands, and Oliver started playing with it while she was away.';
-export const integration = 'Professional judgment involves recognizing when different approaches are appropriate. In practice, teachers may combine emotional support, perspective-taking, and collaborative problem-solving.';
-export const questions = [
-  'What influenced your initial decision?',
-  'How did the new information affect your understanding of the situation?',
-  'What would you pay more attention to when handling a similar conflict in your own classroom?',
-] as const;
-export const takeaways = [
-  ['Observe before making assumptions.', "Distinguish what you directly observe from what you infer about children's intentions."],
-  ['Prioritize safety and emotional regulation.', 'Children may need support before they are ready to communicate or negotiate.'],
-  ['Consider multiple perspectives.', "Understanding a conflict requires recognizing each child's experience and needs."],
-  ["Support children's problem-solving.", 'Offer opportunities for children to participate in finding solutions when developmentally and emotionally ready.'],
-  ['Adapt as new information emerges.', 'Effective teaching requires flexible professional judgment rather than rigidly applying one response.'],
-] as const;
+export const rubric = [
+  ['observation', 'Observation and inference', 'I identified what I saw or heard and kept intentions separate.'],
+  ['safety', 'Safety and emotional readiness', 'I considered the push and distress before asking the children to talk or continue.'],
+  ['context', 'Individual context', 'I considered what the tower meant to Maya and what the other child understood about cleanup.'],
+  ['adaptability', 'Adaptability', 'I named information that could change my next response.'],
+  ['explanation', 'Explanation', 'I explained why my first action fits a cue in this situation.'],
+];
